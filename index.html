@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Betsaleel | Automatisez votre croissance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-bright": "#353944",
+              "primary-fixed": "#c7e7ff",
+              "secondary-fixed": "#ffddae",
+              "on-tertiary-fixed": "#001e31",
+              "on-error-container": "#ffdad6",
+              "tertiary-fixed": "#cce5ff",
+              "on-surface": "#dfe2f1",
+              "surface-container-high": "#262a35",
+              "tertiary": "#91ccff",
+              "on-primary-container": "#002336",
+              "primary-container": "#1CB4A0",
+              "secondary-fixed-dim": "#ffba40",
+              "background": "#0f131d",
+              "on-error": "#690005",
+              "on-secondary-fixed-variant": "#604100",
+              "primary": "#1CB4A0",
+              "on-primary-fixed": "#001d2e",
+              "inverse-surface": "#dfe2f1",
+              "secondary-container": "#0047A5",
+              "tertiary-fixed-dim": "#91ccff",
+              "surface-tint": "#1CB4A0",
+              "on-tertiary": "#003351",
+              "inverse-on-surface": "#2c303b",
+              "surface-container-highest": "#313540",
+              "surface-container-lowest": "#0a0e18",
+              "error-container": "#93000a",
+              "surface-variant": "#313540",
+              "on-secondary-fixed": "#281800",
+              "surface-dim": "#0f131d",
+              "on-tertiary-container": "#003c5d",
+              "on-secondary": "#432c00",
+              "on-background": "#dfe2f1",
+              "on-surface-variant": "#afcadf",
+              "inverse-primary": "#006294",
+              "primary-fixed-dim": "#1CB4A0",
+              "on-primary": "#ffffff",
+              "tertiary-container": "#0047A5",
+              "surface-container": "#1c1f2a",
+              "on-primary-fixed-variant": "#004b72",
+              "on-secondary-container": "#4c3200",
+              "surface": "#0f131d",
+              "error": "#ffb4ab",
+              "outline-variant": "#354258",
+              "outline": "#7b8ea6",
+              "secondary": "#0047A5",
+              "surface-container-low": "#171b26",
+              "on-tertiary-fixed-variant": "#004b72"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      :root {
+        --accent-primary: #1CB4A0;
+        --accent-secondary: #0047A5;
+      }
+      body {
+        background-color: #0B0F19;
+        color: #dfe2f1;
+        font-family: 'Inter', sans-serif;
+        overflow-x: hidden;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+      .cta-glow {
+        box-shadow: 0 0 20px rgba(28, 180, 160, 0.4);
+      }
+      .secondary-glow {
+        box-shadow: 0 0 20px rgba(0, 71, 165, 0.4);
+      }
+      .marquee {
+        display: flex;
+        overflow: hidden;
+        user-select: none;
+        gap: 4rem;
+      }
+      .marquee-content {
+        flex-shrink: 0;
+        display: flex;
+        justify-content: space-around;
+        gap: 4rem;
+        min-width: 100%;
+        animation: scroll 30s linear infinite;
+      }
+      @keyframes scroll {
+        from { transform: translateX(0); }
+        to { transform: translateX(-100%); }
+      }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+    </style>
+</head>
+<body class="selection:bg-primary-container selection:text-white">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/5 backdrop-blur-md shadow-[0_40px_0_0_rgba(49,53,64,0.06)] bg-gradient-to-b from-white/5 to-transparent">
+<div class="flex justify-between items-center px-8 h-20 w-full max-w-screen-2xl mx-auto">
+<a href="/" class="flex items-center">
+  <img src="screen.png" alt="Betsaleel Logo" class="h-10 w-auto object-contain">
+</a>
+<div class="hidden md:flex items-center space-x-8">
+<a class="font-['Plus_Jakarta_Sans'] font-semibold tracking-tight text-[#dfe2f1] hover:text-primary transition-colors" href="#solutions">Solutions</a>
+<a class="font-['Plus_Jakarta_Sans'] font-semibold tracking-tight text-[#dfe2f1] hover:text-primary transition-colors" href="#methodology">Méthodologie</a>
+<a class="font-['Plus_Jakarta_Sans'] font-semibold tracking-tight text-[#dfe2f1] hover:text-primary transition-colors" href="#cases">Études de cas</a>
+<a class="font-['Plus_Jakarta_Sans'] font-semibold tracking-tight text-[#dfe2f1] hover:text-primary transition-colors" href="#pricing">Tarifs</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary-container text-white px-6 py-2.5 rounded-xl font-bold transition-all duration-300 hover:scale-105 active:scale-95 cta-glow">
+                    Audit IA
+                </button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative pt-40 pb-24 px-8 overflow-hidden min-h-screen flex items-center">
+<div class="absolute inset-0 z-0">
+<div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-primary-container/10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-tertiary-container/5 rounded-full blur-[120px]"></div>
+</div>
+<div class="relative z-10 max-w-7xl mx-auto w-full">
+<div class="grid lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-7 space-y-8">
+<div class="inline-flex items-center px-3 py-1 rounded-full bg-white/5 border border-outline-variant/15 backdrop-blur-sm">
+<span class="w-2 h-2 rounded-full bg-primary-container mr-2"></span>
+<span class="text-xs font-label uppercase tracking-widest text-on-surface-variant">Technologie IA de pointe</span>
+</div>
+<h1 class="text-5xl md:text-7xl font-headline font-extrabold text-on-surface leading-[1.1] tracking-tight">
+                        Ne subissez plus la <span class="text-primary-container">complexité</span>. Automatisez votre croissance.
+                    </h1>
+<p class="text-xl md:text-2xl text-on-surface-variant font-body max-w-2xl leading-relaxed">
+                        Gagnez du temps, réduisez vos coûts. Nous concevons des écosystèmes IA sur mesure qui transforment vos processus opérationnels en avantages compétitifs.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4 pt-4">
+<button class="px-8 py-4 bg-primary-container text-white rounded-xl font-bold text-lg cta-glow hover:translate-y-[-2px] transition-all">
+                            Démarrer mon audit gratuit
+                        </button>
+<button class="px-8 py-4 bg-white/5 border border-outline-variant/15 text-on-surface rounded-xl font-bold text-lg backdrop-blur-md hover:bg-white/10 transition-all">
+                            Voir nos solutions
+                        </button>
+</div>
+</div>
+<div class="lg:col-span-5 relative">
+<div class="relative glass-card rounded-2xl border border-outline-variant/15 p-4 shadow-2xl">
+<img alt="Corporate Tech Premium" class="rounded-xl w-full h-[500px] object-cover" data-alt="Elegant corporate team working in a minimalist high-tech office environment with clean holographic data overlays representing professional premium tech growth" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiLMGbttmK0_9a4IiliSQIOtmuogEDXfnDQ0qOJ78RRiSFjvvZjFo0271eVNj-Ywp_7pMddo6ID9FfK50WUYUAwEF2ABx4EYlr4hh-fYYpTT8hHFyi4iKJxXDtYcGMD2sQxwfoKr0Tcu2UR8C9Wjir3MYNKJVjMTXCSDq71Chv6Cl-mVVhHEjKheeuB29-E1TbjjOUqq7zaQzRZjoZSZakNjdkcKlmo2_OabkhY_Fg-EQUZKf5v_ZDqVTD_zdm3VgPlEn10giLag"/>
+<div class="absolute -bottom-6 -left-6 glass-card p-6 rounded-xl border border-outline-variant/15 max-w-[200px] secondary-glow">
+<div class="text-primary-container font-black text-3xl">94%</div>
+<div class="text-xs text-on-surface-variant uppercase tracking-tighter">De réduction des tâches répétitives</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Social Proof -->
+<section class="py-16 bg-surface-container-lowest border-y border-outline-variant/5 overflow-hidden">
+<div class="marquee">
+<div class="marquee-content">
+<div class="flex items-center gap-12 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+<div class="text-2xl font-bold font-headline">ARK</div>
+<div class="text-2xl font-bold font-headline tracking-tighter">iecd</div>
+<div class="text-2xl font-bold font-headline">Musala</div>
+<div class="text-2xl font-bold font-headline">NEXT GEN</div>
+<div class="text-2xl font-bold font-headline tracking-widest">ZENITH</div>
+<div class="text-2xl font-bold font-headline">HORIZON</div>
+</div>
+<div class="flex items-center gap-12 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+<div class="text-2xl font-bold font-headline">ARK</div>
+<div class="text-2xl font-bold font-headline tracking-tighter">iecd</div>
+<div class="text-2xl font-bold font-headline">Musala</div>
+<div class="text-2xl font-bold font-headline">NEXT GEN</div>
+<div class="text-2xl font-bold font-headline tracking-widest">ZENITH</div>
+<div class="text-2xl font-bold font-headline">HORIZON</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Solutions Grid -->
+<section class="py-32 px-8 relative" id="solutions">
+<div class="max-w-7xl mx-auto">
+<div class="mb-16">
+<h2 class="text-4xl md:text-5xl font-headline font-bold mb-4">Solutions <span class="text-primary">Ecosystème IA</span></h2>
+<p class="text-on-surface-variant max-w-xl">Une approche holistique pour intégrer l'intelligence artificielle au cœur de votre architecture métier.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-auto md:h-[800px]">
+<!-- Item 1: Transformation Globale -->
+<div class="md:col-span-8 glass-card rounded-2xl border border-outline-variant/15 p-8 flex flex-col justify-end group overflow-hidden relative">
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent z-10"></div>
+<img alt="Transformation" class="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-700 opacity-40" data-alt="Minimalist abstract glowing circuit board patterns on dark glass surface representing global transformation and integrated technology" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbPmVhnsZjcs6L081zl8Eo1dU01h1vyApqgu-I9E0RKYRdM5HYQHQQn-H0P1-0m2DKAvsg9O7q06fgYhLd6TzLBZwAL71NBDxgL4itJZFUhiYpHpxJ0xIbNPcPMXa5ZRauWR808n4UxxGXxdoaMi1VUx6m5E7gEjb2rDSMVLWfTd4dAgiXlGM0X5mCMjBWqivRJdRhj6BAVIzcQuhtrXVKU5_u0yvh2tF8b8JbT-etVXPwSIxKtA7dr8HUKo1qHn29kKr3dfSMlQ"/>
+<div class="relative z-20 space-y-4">
+<span class="material-symbols-outlined text-primary-container text-4xl" data-icon="hub">hub</span>
+<h3 class="text-3xl font-bold font-headline">Transformation Globale</h3>
+<p class="text-on-surface-variant max-w-md">Refonte complète de vos systèmes hérités par une architecture moderne, fluide et centrée sur la donnée.</p>
+<div class="pt-4 flex gap-2">
+<span class="px-3 py-1 bg-white/5 rounded-full text-xs text-primary border border-primary/20">Audit</span>
+<span class="px-3 py-1 bg-white/5 rounded-full text-xs text-primary border border-primary/20">Migration</span>
+</div>
+</div>
+</div>
+<!-- Item 2: Agents IA -->
+<div class="md:col-span-4 bg-surface-container-high rounded-2xl p-8 flex flex-col group border border-outline-variant/5">
+<div class="mb-auto">
+<div class="w-12 h-12 rounded-lg bg-primary-container flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-white text-2xl" data-icon="smart_toy">smart_toy</span>
+</div>
+<h3 class="text-2xl font-bold font-headline mb-4">Betsaleel Workflows</h3>
+<p class="text-on-surface-variant leading-relaxed">Agents IA autonomes capables d'orchestrer des processus complexes 24/7 sans intervention humaine.</p>
+</div>
+<div class="mt-8 pt-8 border-t border-outline-variant/10">
+<ul class="space-y-3">
+<li class="flex items-center text-sm gap-2">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="check_circle">check_circle</span>
+                                Support client prédictif
+                            </li>
+<li class="flex items-center text-sm gap-2">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="check_circle">check_circle</span>
+                                Automatisation RH &amp; Ops
+                            </li>
+</ul>
+</div>
+</div>
+<!-- Item 3: Architecture MCP -->
+<div class="md:col-span-5 bg-surface-container-low rounded-2xl border border-outline-variant/15 p-8 flex flex-col justify-between group">
+<div class="space-y-4">
+<h3 class="text-2xl font-bold font-headline">Architecture MCP</h3>
+<p class="text-on-surface-variant">Modèle de Connectivité Premium pour une interopérabilité sans faille entre vos outils existants.</p>
+</div>
+<div class="h-40 w-full bg-surface-container-highest/30 rounded-xl mt-6 relative flex items-center justify-center overflow-hidden">
+<div class="absolute w-24 h-24 bg-primary-container/20 rounded-full blur-2xl"></div>
+<span class="material-symbols-outlined text-primary text-6xl opacity-30" data-icon="settings_input_component">settings_input_component</span>
+</div>
+</div>
+<!-- Item 4: Formation -->
+<div class="md:col-span-7 glass-card rounded-2xl border border-outline-variant/15 p-8 grid md:grid-cols-2 gap-8 items-center group">
+<div>
+<h3 class="text-2xl font-bold font-headline mb-4">Formation &amp; Acculturation</h3>
+<p class="text-on-surface-variant mb-6">Parce que l'outil ne vaut rien sans la maîtrise. Nous formons vos équipes à l'ère de l'IA.</p>
+<button class="text-primary font-bold inline-flex items-center group">
+                            Découvrir nos programmes
+                            <span class="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="rounded-xl overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+<img alt="Team Formation" class="w-full h-full object-cover" data-alt="Professional business team collaborating in a modern glass-walled office with warm green ambient lighting matching the primary accent" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8vyDVbTy-WLkcorGQICvSe0oTU-N0N4i8HsP5d9g7GLF92go4FtbcFetF51DuVq_3Z6OaCBn6EyYKV3t-w24IaWTArGKCxatr-byOQujvZzGks89zDteMrFS8Tk0v8kUVqQ-pRCL0V-kcFxsH48rqLTD_0KW4YZuHL5HFcLVP2H0JK82LqNcxvhFN1IfP9TxCOKpvVtV8DDQS82VzkDlg4qZiqKzCzLwmUoRsa_4-8WeguvdrN6ySdg6Zk5-SGwzgy31K0ks92g"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ROI & Cases -->
+<section class="py-32 bg-surface-container-lowest" id="cases">
+<div class="max-w-7xl mx-auto px-8">
+<div class="grid md:grid-cols-3 gap-12 mb-24">
+<div class="text-center">
+<div class="text-5xl font-black text-primary-container mb-2">350%</div>
+<div class="text-on-surface-variant uppercase tracking-widest text-sm font-label">ROI moyen observé</div>
+</div>
+<div class="text-center">
+<div class="text-5xl font-black text-primary-container mb-2">-40%</div>
+<div class="text-on-surface-variant uppercase tracking-widest text-sm font-label">Temps de cycle</div>
+</div>
+<div class="text-center">
+<div class="text-5xl font-black text-primary-container mb-2">12k+</div>
+<div class="text-on-surface-variant uppercase tracking-widest text-sm font-label">Heures économisées / an</div>
+</div>
+</div>
+<h2 class="text-3xl font-headline font-bold mb-12">Impact Réel</h2>
+<div class="grid md:grid-cols-2 gap-8">
+<!-- Case 1 -->
+<div class="bg-surface-container p-1 rounded-2xl border border-outline-variant/5">
+<div class="bg-surface-container-low rounded-[calc(1rem-2px)] p-8">
+<div class="flex items-center justify-between mb-8">
+<span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full border border-primary/20 uppercase font-bold">Logistique</span>
+<span class="text-on-surface-variant font-body text-sm italic">Étude de cas #042</span>
+</div>
+<div class="space-y-6">
+<div>
+<h4 class="text-xs uppercase tracking-widest text-on-surface-variant mb-2">Problème</h4>
+<p class="text-on-surface">Traitement manuel de 2000 factures complexes par mois avec 15% d'erreurs.</p>
+</div>
+<div>
+<h4 class="text-xs uppercase tracking-widest text-on-surface-variant mb-2">Solution</h4>
+<p class="text-on-surface">Implémentation de Betsaleel Workflows avec extraction OCR cognitive et validation croisée.</p>
+</div>
+<div class="pt-6 border-t border-outline-variant/10">
+<h4 class="text-xs uppercase tracking-widest text-primary-container mb-2">Résultat</h4>
+<p class="text-2xl font-bold font-headline text-on-surface">Précision de 99.8% et traitement en &lt; 2 secondes.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Case 2 -->
+<div class="bg-surface-container p-1 rounded-2xl border border-outline-variant/5">
+<div class="bg-surface-container-low rounded-[calc(1rem-2px)] p-8">
+<div class="flex items-center justify-between mb-8">
+<span class="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full border border-primary/20 uppercase font-bold">SaaS B2B</span>
+<span class="text-on-surface-variant font-body text-sm italic">Étude de cas #051</span>
+</div>
+<div class="space-y-6">
+<div>
+<h4 class="text-xs uppercase tracking-widest text-on-surface-variant mb-2">Problème</h4>
+<p class="text-on-surface">Temps de réponse support client moyen de 14h, causant un churn élevé.</p>
+</div>
+<div>
+<h4 class="text-xs uppercase tracking-widest text-on-surface-variant mb-2">Solution</h4>
+<p class="text-on-surface">Déploiement d'un agent IA contextuel intégré via notre Architecture MCP.</p>
+</div>
+<div class="pt-6 border-t border-outline-variant/10">
+<h4 class="text-xs uppercase tracking-widest text-primary-container mb-2">Résultat</h4>
+<p class="text-2xl font-bold font-headline text-on-surface">Réduction du churn de 22% en 3 mois.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Méthodologie -->
+<section class="py-32 px-8" id="methodology">
+<div class="max-w-7xl mx-auto">
+<h2 class="text-4xl font-headline font-bold mb-20 text-center">Notre Méthodologie</h2>
+<div class="relative">
+<div class="hidden md:block absolute top-1/2 left-0 w-full h-px bg-outline-variant/20 -z-10"></div>
+<div class="grid grid-cols-1 md:grid-cols-5 gap-8">
+<!-- Step 1 -->
+<div class="relative group">
+<div class="w-12 h-12 bg-surface-container-highest rounded-full flex items-center justify-center border-2 border-primary-container mb-6 mx-auto bg-surface relative z-10 group-hover:scale-110 transition-transform">
+<span class="text-primary-container font-bold">01</span>
+</div>
+<div class="text-center space-y-2">
+<h4 class="font-bold">Diagnostic</h4>
+<p class="text-sm text-on-surface-variant px-4">Analyse de vos flux de données et identification des frictions.</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative group">
+<div class="w-12 h-12 bg-surface-container-highest rounded-full flex items-center justify-center border-2 border-outline-variant mb-6 mx-auto bg-surface relative z-10 group-hover:scale-110 transition-transform group-hover:border-primary-container">
+<span class="text-on-surface-variant font-bold group-hover:text-primary-container">02</span>
+</div>
+<div class="text-center space-y-2">
+<h4 class="font-bold">Architecture</h4>
+<p class="text-sm text-on-surface-variant px-4">Design sur mesure de votre infrastructure IA sécurisée.</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative group">
+<div class="w-12 h-12 bg-surface-container-highest rounded-full flex items-center justify-center border-2 border-outline-variant mb-6 mx-auto bg-surface relative z-10 group-hover:scale-110 transition-transform group-hover:border-primary-container">
+<span class="text-on-surface-variant font-bold group-hover:text-primary-container">03</span>
+</div>
+<div class="text-center space-y-2">
+<h4 class="font-bold">Déploiement</h4>
+<p class="text-sm text-on-surface-variant px-4">Intégration fluide sans interruption de service.</p>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="relative group">
+<div class="w-12 h-12 bg-surface-container-highest rounded-full flex items-center justify-center border-2 border-outline-variant mb-6 mx-auto bg-surface relative z-10 group-hover:scale-110 transition-transform group-hover:border-primary-container">
+<span class="text-on-surface-variant font-bold group-hover:text-primary-container">04</span>
+</div>
+<div class="text-center space-y-2">
+<h4 class="font-bold">Formation</h4>
+<p class="text-sm text-on-surface-variant px-4">Transfert de compétences à vos équipes opérationnelles.</p>
+</div>
+</div>
+<!-- Step 5 -->
+<div class="relative group">
+<div class="w-12 h-12 bg-surface-container-highest rounded-full flex items-center justify-center border-2 border-outline-variant mb-6 mx-auto bg-surface relative z-10 group-hover:scale-110 transition-transform group-hover:border-primary-container">
+<span class="text-on-surface-variant font-bold group-hover:text-primary-container">05</span>
+</div>
+<div class="text-center space-y-2">
+<h4 class="font-bold">Optimisation</h4>
+<p class="text-sm text-on-surface-variant px-4">Amélioration continue basée sur les performances réelles.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Booking Section -->
+<section class="py-32 px-8 bg-surface">
+<div class="max-w-7xl mx-auto">
+<div class="grid lg:grid-cols-2 gap-16 items-center">
+<div class="space-y-8">
+<h2 class="text-4xl md:text-5xl font-headline font-bold leading-tight">Prêt à franchir le cap de <span class="text-primary-container">l'hyper-croissance</span> ?</h2>
+<p class="text-xl text-on-surface-variant leading-relaxed">Réservez une session stratégique de 30 minutes avec nos experts IA. Pas de pitch commercial, uniquement de la valeur.</p>
+<ul class="space-y-4">
+<li class="flex items-start gap-3">
+<div class="w-6 h-6 rounded-full bg-primary-container/20 flex items-center justify-center mt-1">
+<span class="material-symbols-outlined text-primary-container text-sm" data-icon="check">check</span>
+</div>
+<span class="text-on-surface">Analyse de votre stack technologique actuelle.</span>
+</li>
+<li class="flex items-start gap-3">
+<div class="w-6 h-6 rounded-full bg-primary-container/20 flex items-center justify-center mt-1">
+<span class="material-symbols-outlined text-primary-container text-sm" data-icon="check">check</span>
+</div>
+<span class="text-on-surface">Identification de 3 piliers d'automatisation immédiats.</span>
+</li>
+<li class="flex items-start gap-3">
+<div class="w-6 h-6 rounded-full bg-primary-container/20 flex items-center justify-center mt-1">
+<span class="material-symbols-outlined text-primary-container text-sm" data-icon="check">check</span>
+</div>
+<span class="text-on-surface">Chiffrage estimatif du ROI potentiel.</span>
+</li>
+</ul>
+<div class="pt-8 flex items-center gap-4">
+<div class="flex -space-x-4">
+<img alt="Team 1" class="w-12 h-12 rounded-full border-4 border-background object-cover" data-alt="Portrait of a smiling professional tech consultant in a business suit" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQbOvf_pH8bjq4K6_4FFbs-vCSTh89LiKb8UB_rHZiq9x7JS5J_NYZwuigOc2tWYokj5GKfyG-9BUImCwmN0ZbqwRb7uqnQG_ppy_PWMgAibqdS5NS6iwk4wGGIgShxQv200iBT9tqmCrJc-6OCWYA7dm8HoBxGWZq9omLYAx_F2vGcQvzJa5oiUl1JvNvVwTFeU5XZivM2I-RE5FHlk4dRaKovufk_5MhNUum1P987bpd2JCHMFe8Vv9bfRxEPfq2oNUKmLhQhg"/>
+<img alt="Team 2" class="w-12 h-12 rounded-full border-4 border-background object-cover" data-alt="Portrait of a professional female engineer with tech-focused background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChjJTJGlX2XSluCUdjBhCXMnhhM5I-cIyY5qBRk4Pn8pWZknAaUVP1biffC-U1YTITAg-CoRiH4v-C_hUdZa0BtfmtJZ2Fu10Fe80Dl_KvS_UNuccKNYWC9VdNbNy3ZLYdelJck77H597YInnM40fiEmNHStk-U92brzzkX-20-ByHv7g85baONZzeMWImr5e0jnR66-p8AFvaPLUyhh-05io0SeYhLID4PnSd-fpM-4zAx8CWXhu5GUCSsuMdGLGtN2qWO3_Nqg"/>
+<img alt="Team 3" class="w-12 h-12 rounded-full border-4 border-background object-cover" data-alt="Portrait of a senior data architecture specialist" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOqEd5TvuqerN5aWB_UyYcT-tyytQbTgZ3v7wwvD5l_7x0FFfviJysdv2bRdHa15ZsY5gWDZg6p4O9zio8TtnHT8g9T_4BT1HTW_avW_FekTvdCFrJaiCfyVXb060pZ-4qLrByOBJNn2pCswQ4z2Akn28FpABKEBQmMAWzpraXWMaVmY4Yt_FojviOK1KLbDBX5H7expHmsus9Epr9nJMLKJbGZH9Kw6Y5P8NcN72sx4fT6OBtxZFio9Vsx5Gus4b4knzUlTCo0A"/>
+</div>
+<p class="text-sm text-on-surface-variant font-body">Rejoignez +150 entreprises déjà transformées.</p>
+</div>
+</div>
+<div class="glass-card rounded-2xl border border-outline-variant/15 p-1 h-[600px] overflow-hidden">
+<!-- Cal.com Placeholder -->
+<div class="w-full h-full bg-surface-container-low rounded-xl flex items-center justify-center p-8 text-center flex-col">
+<span class="material-symbols-outlined text-6xl text-primary mb-4" data-icon="calendar_month">calendar_month</span>
+<h3 class="text-2xl font-bold mb-2">Interface de Réservation</h3>
+<p class="text-on-surface-variant mb-6 max-w-xs mx-auto">Choisissez un créneau qui vous convient pour parler de votre projet.</p>
+<div class="w-full max-w-sm space-y-3">
+<div class="h-12 w-full bg-surface-container-highest/50 rounded-lg animate-pulse"></div>
+<div class="h-12 w-full bg-surface-container-highest/50 rounded-lg animate-pulse"></div>
+<div class="h-48 w-full bg-surface-container-highest/50 rounded-lg animate-pulse"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Chatbot Widget -->
+<div class="fixed bottom-8 right-8 z-[100]">
+<button class="w-16 h-16 rounded-full bg-primary-container text-white flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all duration-300 relative group">
+<span class="absolute inset-0 rounded-full bg-primary-container animate-ping opacity-20"></span>
+<span class="material-symbols-outlined text-3xl" data-icon="chat_bubble_outline">chat_bubble_outline</span>
+<div class="absolute bottom-full right-0 mb-4 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+<div class="bg-surface-container-highest text-white text-xs px-4 py-2 rounded-xl border border-outline-variant/15 whitespace-nowrap">
+                    Besoin d'aide ? Posez vos questions à Betsaleel AI
+                </div>
+</div>
+</button>
+</div>
+<!-- Footer -->
+<footer class="bg-[#0a0e18] w-full py-12 px-8 border-t border-[#354258]/15">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-7xl mx-auto">
+<div class="col-span-1 md:col-span-1">
+<div class="text-xl font-bold text-primary-container mb-4">Betsaleel</div>
+<p class="font-['Inter'] text-sm text-[#afcadf] max-w-xs">
+                    Redéfinir le possible par l'automatisation intelligente et l'expertise humaine.
+                </p>
+</div>
+<div>
+<h4 class="text-primary font-bold mb-4">Quick Links</h4>
+<ul class="space-y-2">
+<li><a class="font-['Inter'] text-sm text-[#afcadf] hover:text-[#dfe2f1] transition-transform hover:translate-x-1 block" href="#">Solutions</a></li>
+<li><a class="font-['Inter'] text-sm text-[#afcadf] hover:text-[#dfe2f1] transition-transform hover:translate-x-1 block" href="#">Méthodologie</a></li>
+<li><a class="font-['Inter'] text-sm text-[#afcadf] hover:text-[#dfe2f1] transition-transform hover:translate-x-1 block" href="#">Études de cas</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-primary font-bold mb-4">Congo Address</h4>
+<p class="font-['Inter'] text-sm text-[#afcadf]">
+                    Avenue de l'Indépendance,<br/>
+                    Kinshasa, Gombe<br/>
+                    RD Congo
+                </p>
+</div>
+<div>
+<h4 class="text-primary font-bold mb-4">Legal</h4>
+<ul class="space-y-2">
+<li><a class="font-['Inter'] text-sm text-[#afcadf] hover:text-[#dfe2f1] transition-transform hover:translate-x-1 block" href="#">LinkedIn</a></li>
+<li><a class="font-['Inter'] text-sm text-[#afcadf] hover:text-[#dfe2f1] transition-transform hover:translate-x-1 block" href="#">Confidentialité</a></li>
+<li><a class="font-['Inter'] text-sm text-[#afcadf] hover:text-[#dfe2f1] transition-transform hover:translate-x-1 block" href="#">Mentions légales</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-outline-variant/5 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="font-['Inter'] text-sm text-[#afcadf]">© 2024 Betsaleel. Tous droits réservés.</div>
+<div class="flex gap-6">
+<span class="material-symbols-outlined text-[#afcadf] hover:text-primary cursor-pointer" data-icon="facebook">social_leaderboard</span>
+<span class="material-symbols-outlined text-[#afcadf] hover:text-primary cursor-pointer" data-icon="share">share</span>
+</div>
+</div>
+</footer>
+</body></html>
