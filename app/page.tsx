@@ -1,39 +1,88 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import ChatbotWidget from '@/components/ChatbotWidget';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Menu, X } from 'lucide-react';
+import { sendGAEvent } from '@next/third-parties/google';
 
 export default function LandingPage() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+  const closeMenu = () => setIsMenuOpen(false);
+
+  const navigateTo = (e: React.MouseEvent, id: string) => {
+    e.preventDefault();
+    closeMenu();
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
   return (
     <div className="bg-[#0B0F19] min-h-screen text-[#dfe2f1] font-body selection:bg-primary selection:text-white" suppressHydrationWarning>
       {/* TopNavBar */}
       <nav className="fixed top-0 w-full z-50 bg-white/5 backdrop-blur-md shadow-[0_40px_0_0_rgba(49,53,64,0.06)] bg-gradient-to-b from-white/5 to-transparent">
-        <div className="flex justify-between items-center px-8 h-20 w-full max-w-screen-2xl mx-auto">
+        <div className="flex justify-between items-center px-6 md:px-8 h-20 w-full max-w-screen-2xl mx-auto">
           <a href="/" className="flex items-center">
             <Image 
               src="/logo.png" 
               alt="Betsaleel Logo" 
-              width={60} 
-              height={60} 
-              className="object-contain"
+              width={50} 
+              height={50} 
+              className="object-contain md:w-[60px] md:h-[60px]"
               priority
             />
           </a>
+
+          {/* Desktop Nav */}
           <div className="hidden md:flex items-center space-x-8">
             <a className="font-headline font-semibold tracking-tight text-[#dfe2f1] hover:text-primary transition-colors" href="#solutions">Solutions</a>
             <a className="font-headline font-semibold tracking-tight text-[#dfe2f1] hover:text-primary transition-colors" href="#methodology">Méthodologie</a>
             <a className="font-headline font-semibold tracking-tight text-[#dfe2f1] hover:text-primary transition-colors" href="#pricing">Tarifs</a>
-            <button className="bg-primary-container text-on-primary px-6 py-2.5 rounded-full font-headline font-bold text-sm hover:scale-105 transition-transform cta-glow">
+            <button 
+              onClick={() => {
+                sendGAEvent('event', 'audit_click', { location: 'navbar' });
+                window.dispatchEvent(new CustomEvent('open-chatbot'));
+              }}
+              className="bg-primary-container text-on-primary px-6 py-2.5 rounded-full font-headline font-bold text-sm hover:scale-105 transition-transform cta-glow"
+            >
               Audit IA
+            </button>
+          </div>
+
+          {/* Mobile Hamburger Button */}
+          <button 
+            onClick={toggleMenu}
+            className="md:hidden p-2 text-white/70 hover:text-white transition-colors"
+          >
+            {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
+          </button>
+        </div>
+
+        {/* Mobile Menu Overlay */}
+        <div className={`fixed inset-0 top-20 bg-[#0B0F19]/98 backdrop-blur-xl z-40 md:hidden transition-all duration-300 ${isMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+          <div className="flex flex-col items-center pt-12 pb-24 px-8 space-y-10 overflow-y-auto max-h-[calc(100vh-80px)]">
+            <a onClick={(e) => navigateTo(e, 'solutions')} className="text-2xl font-headline font-black uppercase tracking-[.2em] text-white/50" href="#solutions">Solutions</a>
+            <a onClick={(e) => navigateTo(e, 'methodology')} className="text-2xl font-headline font-black uppercase tracking-[.2em] text-white/50" href="#methodology">Méthodologie</a>
+            <a onClick={(e) => navigateTo(e, 'pricing')} className="text-2xl font-headline font-black uppercase tracking-[.2em] text-white/50" href="#pricing">Tarifs</a>
+            
+            <div className="w-12 h-px bg-white/10 my-4"></div>
+            
+            <button 
+              onClick={() => {
+                closeMenu();
+                sendGAEvent('event', 'audit_click', { location: 'mobile_menu' });
+                window.dispatchEvent(new CustomEvent('open-chatbot'));
+              }}
+              className="w-full py-6 bg-primary text-on-primary rounded-2xl font-headline font-black uppercase tracking-[.25em] text-[10px] shadow-2xl shadow-primary/20 transition-transform active:scale-95"
+            >
+              Lancer l'Audit IA
             </button>
           </div>
         </div>
       </nav>
 
       {/* Hero Section */}
-      <section className="relative pt-40 pb-24 px-8 overflow-hidden min-h-screen flex items-center">
+      <section className="relative pt-32 md:pt-40 pb-20 md:pb-24 px-6 md:px-8 overflow-hidden min-h-screen flex items-center">
         <div className="absolute inset-0 z-0">
           <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-primary/10 rounded-full blur-[120px]"></div>
           <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-secondary/5 rounded-full blur-[120px]"></div>
@@ -47,9 +96,9 @@ export default function LandingPage() {
                 <span className="text-xs font-bold tracking-[0.2em] font-headline uppercase text-[#afcadf]">Technologie IA de pointe</span>
               </div>
               
-              <h1 className="text-5xl md:text-7xl font-headline font-extrabold text-white leading-[1.1] tracking-tight">
+              <h1 className="text-4xl md:text-7xl font-headline font-extrabold text-white leading-[1.1] tracking-tight">
                 Ne subissez plus la <span className="text-primary">complexité</span>.<br />
-                <span className="opacity-90 text-4xl md:text-6xl">Automatisez votre croissance.</span>
+                <span className="opacity-90 text-3xl md:text-6xl">Automatisez votre croissance.</span>
               </h1>
               
               <p className="text-xl md:text-2xl text-[#dfe2f1]/70 font-body max-w-2xl leading-relaxed">
@@ -57,7 +106,13 @@ export default function LandingPage() {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                <button className="px-8 py-4 bg-primary text-on-primary rounded-xl font-bold text-lg cta-glow hover:translate-y-[-2px] transition-all hover:scale-105">
+                <button 
+                  onClick={() => {
+                    sendGAEvent('event', 'audit_click', { location: 'hero' });
+                    window.dispatchEvent(new CustomEvent('open-chatbot'));
+                  }}
+                  className="px-8 py-4 bg-primary text-on-primary rounded-xl font-bold text-lg cta-glow hover:translate-y-[-2px] transition-all hover:scale-105"
+                >
                   Démarrer mon audit gratuit
                 </button>
                 <button className="px-8 py-4 bg-white/5 border border-outline-variant/15 text-white rounded-xl font-bold text-lg backdrop-blur-md hover:bg-white/10 transition-all">
@@ -110,7 +165,7 @@ export default function LandingPage() {
           
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 h-auto">
             {/* Item 1: Transformation Globale */}
-            <div className="md:col-span-8 glass-card rounded-[40px] border border-outline-variant/15 p-10 flex flex-col justify-end group overflow-hidden relative min-h-[500px]">
+            <div className="md:col-span-8 glass-card rounded-[32px] md:rounded-[40px] border border-outline-variant/15 p-6 md:p-10 flex flex-col justify-end group overflow-hidden relative min-h-[300px] md:min-h-[500px]">
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19] via-transparent to-transparent z-10"></div>
               <div className="absolute inset-0 z-0">
                 <Image 
@@ -132,7 +187,7 @@ export default function LandingPage() {
             </div>
 
             {/* Item 2: Betsaleel Workflows */}
-            <div className="md:col-span-4 glass-card rounded-[40px] p-10 flex flex-col group border border-outline-variant/15 hover:bg-white/5 transition-all duration-500">
+            <div className="md:col-span-4 glass-card rounded-[32px] md:rounded-[40px] p-6 md:p-10 flex flex-col group border border-outline-variant/15 hover:bg-white/5 transition-all duration-500">
               <div className="mb-auto">
                 <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-8 border border-primary/20 group-hover:scale-110 transition-transform duration-500">
                   <span className="material-symbols-outlined text-primary text-3xl">smart_toy</span>
@@ -155,7 +210,7 @@ export default function LandingPage() {
             </div>
 
             {/* Item 3: Architecture MCP */}
-            <div className="md:col-span-5 glass-card rounded-[40px] border border-outline-variant/15 p-10 flex flex-col justify-between group hover:bg-white/5 transition-all duration-500 min-h-[400px]">
+            <div className="md:col-span-5 glass-card rounded-[32px] md:rounded-[40px] border border-outline-variant/15 p-6 md:p-10 flex flex-col justify-between group hover:bg-white/5 transition-all duration-500 min-h-[300px] md:min-h-[400px]">
               <div className="space-y-4">
                 <div className="w-16 h-16 rounded-2xl bg-secondary/10 flex items-center justify-center mb-4 border border-secondary/20 group-hover:scale-110 transition-transform duration-500">
                   <span className="material-symbols-outlined text-secondary text-3xl">settings_input_component</span>
@@ -174,7 +229,7 @@ export default function LandingPage() {
             </div>
 
             {/* Item 4: Formation */}
-            <div className="md:col-span-7 glass-card rounded-[40px] border border-outline-variant/15 p-10 grid md:grid-cols-2 gap-8 items-center group hover:bg-white/5 transition-all duration-500">
+            <div className="md:col-span-7 glass-card rounded-[32px] md:rounded-[40px] border border-outline-variant/15 p-6 md:p-10 grid md:grid-cols-2 gap-8 items-center group hover:bg-white/5 transition-all duration-500">
               <div className="space-y-6">
                 <h3 className="text-2xl font-bold font-headline">Formation & Acculturation</h3>
                 <p className="text-[#dfe2f1]/60">Parce que l'outil ne vaut rien sans la maîtrise. Nous formons vos équipes à l'ère de l'IA.</p>
@@ -197,7 +252,7 @@ export default function LandingPage() {
       </section>
 
       {/* ROI & Case Studies */}
-      <section id="cases" className="py-32 bg-white/5 border-y border-outline-variant/5">
+      <section id="pricing" className="py-32 bg-white/5 border-y border-outline-variant/5">
         <div className="max-w-7xl mx-auto px-8">
           <div className="grid md:grid-cols-3 gap-12 mb-32">
             <div className="text-center p-8 glass-card rounded-[40px] border border-outline-variant/10">
@@ -359,7 +414,10 @@ export default function LandingPage() {
               </div>
             </div>
 
-            <div className="glass-card rounded-[50px] border border-outline-variant/20 p-2 h-[650px] overflow-hidden shadow-2xl relative">
+            <div 
+              onClick={() => sendGAEvent('event', 'booking_intent')}
+              className="glass-card rounded-[50px] border border-outline-variant/20 p-2 h-[650px] overflow-hidden shadow-2xl relative cursor-pointer"
+            >
               <div className="absolute inset-0 bg-primary/5 -z-10 animate-pulse"></div>
               {/* Cal.com Placeholder simulated UI */}
               <div className="w-full h-full bg-[#0B0F19]/50 rounded-[42px] flex flex-col p-10">
@@ -458,7 +516,7 @@ export default function LandingPage() {
             © 2026 Betsaleel Ingénierie.
           </div>
           <div className="flex gap-10">
-            <a href="#" className="text-[10px] font-black text-white/20 uppercase tracking-widest hover:text-primary transition-colors">Politique de confidentialité</a>
+            <a href="/admin" className="text-[10px] font-black text-white/20 uppercase tracking-widest hover:text-primary transition-colors">Accès Cabinet</a>
             <a href="#" className="text-[10px] font-black text-white/20 uppercase tracking-widest hover:text-primary transition-colors">Mentions légales</a>
           </div>
         </div>
